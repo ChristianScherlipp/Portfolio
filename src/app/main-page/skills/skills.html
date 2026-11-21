@@ -7,66 +7,33 @@
 <section class="skills">
     @for (row of rows; track $index) {
         <div class="skill-row" [class.skill-row--reverse]="$index === 1">
-        <div class="skill-row-track">
-            @for (skill of row; track skill.name) {
-            <section class="skill-item" [class.skill-item--learned]="skill.learned">
-                <div class="skill-icon-wrapper">
-                    <div class="skill-frame"></div>
-                <span class="skill-tooltip">{{
-                    skill.learned ? ('skills.learned' | translate) : ('skills.interested' | translate)
-                }}</span>
-                <div
-                    class="skill-icon"
-                    [style.-webkit-mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                    [style.mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                    [attr.aria-label]="skill.name"
-                    role="img"
-                ></div>
-                </div>
-                <span class="skill-name">{{ skill.name }}</span>
-            </section>
-            }
-            @for (skill of row; track skill.name) {
-            <section
-                class="skill-item"
-                [class.skill-item--learned]="skill.learned"
-                aria-hidden="true"
-            >
-                <div class="skill-icon-wrapper">
-                    <div class="skill-frame"></div>
-                <span class="skill-tooltip">{{
-                    skill.learned ? ('skills.learned' | translate) : ('skills.interested' | translate)
-                }}</span>
-                <div
-                    class="skill-icon"
-                    [style.-webkit-mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                    [style.mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                ></div>
-                </div>
-                <span class="skill-name">{{ skill.name }}</span>
-            </section>
-            }
-            @for (skill of row; track skill.name) {
-            <section
-                class="skill-item"
-                [class.skill-item--learned]="skill.learned"
-                aria-hidden="true"
-            >
-                <div class="skill-icon-wrapper">
-                    <div class="skill-frame"></div>
-                <span class="skill-tooltip">{{
-                    skill.learned ? ('skills.learned' | translate) : ('skills.interested' | translate)
-                }}</span>
-                <div
-                    class="skill-icon"
-                    [style.-webkit-mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                    [style.mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
-                ></div>
-                </div>
-                <span class="skill-name">{{ skill.name }}</span>
-            </section>
-            }
-        </div>
+            <div class="skill-row-track">
+                @for (copy of copies; track copy) {
+                    @for (skill of row; track skill.name) {
+                        <section 
+                            class="skill-item" 
+                            [class.skill-item--learned]="skill.learned" 
+                            [class.skill-item--alt]="$index % 2 === 1" 
+                            [attr.aria-hidden]="copy > 0 ? true : null"
+                        >
+                            <div class="skill-frame"></div>
+                            <div class="skill-icon-wrapper">
+                                <span class="skill-tooltip">{{
+                                    skill.learned ? ('skills.learned' | translate) : ('skills.interested' | translate)
+                                }}</span>
+                                <div
+                                    class="skill-icon"
+                                    [style.-webkit-mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
+                                    [style.mask-image]="'url(/assets/icons/skills/' + skill.icon + '.svg)'"
+                                    [attr.aria-label]="skill.name"
+                                    role="img"
+                                ></div>
+                            </div>
+                            <span class="skill-name">{{ skill.name }}</span>
+                        </section>
+                    }
+                }
+            </div>
         </div>
     }
 </section>

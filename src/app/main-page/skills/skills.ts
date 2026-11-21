@@ -11,22 +11,25 @@ export class Skills {
   skills = [
     {name: 'Angular', icon: 'angular', learned: true},
     {name: 'Bootstrap', icon: 'bootstrap', learned: true},
+    {name: 'Php', icon: 'php', learned: false},
     {name: 'CSS', icon: 'css', learned: true},
-    {name: 'Firebase', icon: 'firebase', learned: false},
+    {name: 'Supabase', icon: 'supabase', learned: true},
     {name: 'Git', icon: 'git', learned: true},
+    {name: 'Python', icon: 'python', learned: false},
     {name: 'HTML', icon: 'html5', learned: true},
     {name: 'JavaScript', icon: 'javascript', learned: true},
-    {name: 'Php', icon: 'php', learned: false},
-    {name: 'Python', icon: 'python', learned: false},
     {name: 'REST-API', icon: 'rest-api', learned: false},
-    {name: 'Rust', icon: 'rust', learned: false},
     {name: 'Sass', icon: 'sass', learned: true},
-    {name: 'Scrum', icon: 'scrum', learned: false},
+    {name: 'Rust', icon: 'rust', learned: false},
+    {name: 'Scrum', icon: 'scrum', learned: true},
     {name: 'TypeScript', icon: 'typescript', learned: true},
     {name: 'Wordpress', icon: 'wordpress', learned: false},
   ]
 
-  // Teilt die Skills gleichmaessig auf 3 Reihen fuer die Laufband-Animation auf
+  // Anzahl der Kopien pro reihe fuer das Laufband (muss zu $copies in skill.scss passen)
+  copies = [0, 1, 2, 3];
+
+  //Teilt die Skills gleichmaessig auf 2 Reihen fuer die Laufband-Animation auf
   get rows() {
     const size = Math.ceil(this.skills.length / 2);
     return [
