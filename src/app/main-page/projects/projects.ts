@@ -20,7 +20,7 @@ export class Projects {
   selectedProject: Project | null = null;
   
   projects: Project[] = [
-    {name: "join", techStacks: ['CSS', 'HTML', 'Firebase', 'Angular', 'TypeScript'], github: '#', liveDemo: '#', comingSoon: true},
+    {name: "join", techStacks: ['CSS', 'HTML', 'Firebase', 'Angular', 'TypeScript'], github: 'https://github.com/ChristianScherlipp/Join', liveDemo: 'https://join.christian-scherlipp.de/login', comingSoon: true},
     {name: "sharkie", techStacks: ['JavaScript', 'CSS', 'HTML'], github: 'https://github.com/ChristianScherlipp/Sharkie', liveDemo: 'https://sharkie.christian-scherlipp.de/'},
     {name: "pokedex", techStacks: ['HTML', 'CSS', 'JavaScript', 'PokeAPI'], github: 'https://github.com/ChristianScherlipp/Pokedex', liveDemo: 'https://pokedex.christian-scherlipp.de/'}
   ]
